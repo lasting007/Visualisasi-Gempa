@@ -70,7 +70,7 @@ Tidak diperlukan backend, npm install, atau build command. File `index.html` ber
 
 ### Link Pengumpulan
 
-- **URL deployment Vercel:** `URL_DEPLOYMENT_VERCEL`
+- **URL deployment Vercel:** `https://visualisasi-gempa.vercel.app/`
 
 ## Catatan Data
 
