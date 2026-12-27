@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#111d2b" />
+  <meta name="description" content="Dashboard eksplorasi katalog gempa Indonesia dan wilayah sekitarnya sepanjang 2025 berdasarkan data USGS." />
+  <title>Atlas Seismik Indonesia — 2025</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Atlas Seismik Indonesia, kembali ke atas">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" role="img">
+            <path d="M4 21h7l3-9 5 18 4-13 3 7h10" />
+            <circle cx="20" cy="20" r="17" />
+          </svg>
+        </span>
+        <span class="brand-copy"><strong>ATLAS</strong><small>SEISMIK INDONESIA</small></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <a href="#ringkasan">Ringkasan</a>
+        <a href="#visualisasi">Visualisasi</a>
+        <a href="#metode">Metodologi</a>
+      </nav>
+
+      <div class="topbar-meta">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span>ARSIP DATA · 2025</span>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-grid" aria-hidden="true"></div>
+        <div class="hero-contours" aria-hidden="true"></div>
+        <div class="hero-content">
+          <div class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> INDONESIA & WILAYAH SEKITARNYA</div>
+          <h1 id="page-title">Atlas Seismik<br /><em>Indonesia 2025.</em></h1>
+          <p class="hero-description">Eksplorasi aktivitas seismik sepanjang 2025 melalui waktu, wilayah administratif, dan persebaran episentrum.</p>
+          <div class="hero-tags">
+            <span class="hero-tag">01 JAN — 31 DES 2025</span>
+            <span class="hero-tag">MAGNITUDO ≥ 2,5</span>
+            <span class="hero-tag">SUMBER USGS</span>
+          </div>
+        </div>
+
+        <aside class="hero-aside" aria-label="Sorotan data">
+          <div class="hero-aside-top">
+            <span class="mono-label">TOTAL EVENT TERCATAT</span>
+            <span class="hero-index">ID / 25</span>
+          </div>
+          <div class="hero-total">1,836</div>
+          <div class="hero-aside-rule"></div>
+          <div class="hero-aside-bottom">
+            <div>
+              <span class="mono-label">PUNCAK BULANAN</span>
+              <strong>Februari <b>184</b></strong>
+            </div>
+            <div class="mini-wave" aria-hidden="true">
+              <svg viewBox="0 0 120 34" preserveAspectRatio="none">
+                <path d="M0 18 L12 18 L18 13 L23 24 L30 6 L37 28 L44 17 L58 17 L65 12 L72 20 L80 8 L88 25 L96 17 L120 17" />
+              </svg>
+            </div>
+          </div>
+          <span class="hero-aside-foot">KATALOG GEMPA · RINGKASAN TAHUNAN</span>
+        </aside>
+        <div class="hero-coordinate" aria-hidden="true">6°N — 11°S &nbsp; / &nbsp; 95°E — 141°E</div>
+      </section>
+
+      <section class="summary-section section-wrap" id="ringkasan" aria-labelledby="summary-title">
+        <div class="section-heading compact-heading">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span> 01 / IKHTISAR DATA</div>
+            <h2 id="summary-title">Gambaran dalam angka.</h2>
+          </div>
+          <p class="section-intro">Empat indikator utama dari hasil pengumpulan dan pembersihan katalog USGS.</p>
+        </div>
+
+        <div class="kpi-grid">
+          <article class="kpi-card kpi-primary">
+            <div class="kpi-top"><span class="kpi-label">TOTAL KEJADIAN</span><span class="kpi-symbol">↗</span></div>
+            <div class="kpi-value">1.836</div>
+            <div class="kpi-foot"><span class="kpi-dot"></span> Magnitudo minimum permintaan 2,5</div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-top"><span class="kpi-label">MAGNITUDO RATA-RATA</span><span class="kpi-symbol">M</span></div>
+            <div class="kpi-value">4,48</div>
+            <div class="kpi-foot">Skala magnitudo katalog USGS</div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-top"><span class="kpi-label">KEDALAMAN RATA-RATA</span><span class="kpi-symbol">↓</span></div>
+            <div class="kpi-value">98,58<span class="kpi-unit">km</span></div>
+            <div class="kpi-foot">Median kedalaman 58,66 km</div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-top"><span class="kpi-label">MAGNITUDO TERTINGGI</span><span class="kpi-symbol">✳</span></div>
+            <div class="kpi-value">6,70</div>
+            <div class="kpi-foot">180 km WSW of Tual, Indonesia</div>
+          </article>
+        </div>
+      </section>
+
+      <section class="visual-section section-wrap" id="visualisasi" aria-labelledby="visual-title">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span> 02 / EKSPLORASI VISUAL</div>
+            <h2 id="visual-title">Pola yang terbaca dari data.</h2>
+          </div>
+          <p class="section-intro">Gunakan visualisasi untuk melihat kapan kejadian tercatat, provinsi yang paling sering beririsan dengan episentrum, dan cakupan lokasinya.</p>
+        </div>
+
+        <article class="chart-card chart-card-wide" aria-labelledby="trend-title">
+          <div class="chart-card-header">
+            <div>
+              <div class="chart-kicker"><span>01</span> POLA TEMPORAL</div>
+              <h3 id="trend-title">Aktivitas sepanjang tahun</h3>
+              <p class="chart-description" id="trend-description">Jumlah kejadian gempa yang tercatat pada setiap bulan.</p>
+            </div>
+            <label class="select-wrap" for="trendMetric">
+              <span class="sr-only">Pilih metrik grafik tren</span>
+              <select id="trendMetric" aria-label="Pilih metrik grafik tren">
+                <option value="count">Jumlah kejadian</option>
+                <option value="magnitude">Magnitudo rata-rata</option>
+                <option value="depth">Kedalaman rata-rata</option>
+              </select>
+              <span class="select-chevron" aria-hidden="true">⌄</span>
+            </label>
+          </div>
+          <div class="chart-area chart-area-line">
+            <img class="chart-fallback-image" src="assets/line-chart-fallback.png" alt="Pratinjau grafik garis jumlah kejadian per bulan tahun 2025" />
+            <canvas id="monthlyChart" role="img" aria-label="Grafik garis tren kejadian gempa per bulan tahun 2025"></canvas>
+          </div>
+          <div class="chart-bottom-note"><span class="note-mark">i</span><span id="trend-note">Februari menjadi bulan dengan jumlah kejadian tertinggi, yaitu 184 event.</span><span class="source-mini">USGS · 2025</span></div>
+        </article>
+
+        <div class="chart-grid-two">
+          <article class="chart-card" aria-labelledby="province-title">
+            <div class="chart-card-header stacked-header">
+              <div class="chart-kicker"><span>02</span> SEBARAN PROVINSI</div>
+              <h3 id="province-title">10 provinsi dengan catatan terbanyak</h3>
+              <p class="chart-description">Jumlah episentrum yang berada di dalam polygon batas administrasi provinsi.</p>
+            </div>
+            <div class="chart-area chart-area-bar">
+              <img class="chart-fallback-image" src="assets/bar-chart-fallback.png" alt="Pratinjau diagram batang jumlah kejadian menurut provinsi" />
+              <canvas id="provinceChart" role="img" aria-label="Diagram batang horizontal 10 provinsi dengan jumlah episentrum terbanyak"></canvas>
+            </div>
+            <div class="chart-bottom-note"><span class="note-mark">i</span><span>Papua mencatat 73 kejadian di dalam batas provinsinya.</span></div>
+          </article>
+
+          <article class="chart-card" aria-labelledby="location-title">
+            <div class="chart-card-header stacked-header">
+              <div class="chart-kicker"><span>03</span> KOMPOSISI LOKASI</div>
+              <h3 id="location-title">Di dalam atau di luar provinsi?</h3>
+              <p class="chart-description">Perbandingan lokasi episentrum terhadap 38 batas administrasi provinsi.</p>
+            </div>
+            <div class="chart-area chart-area-pie">
+              <img class="chart-fallback-image" src="assets/pie-chart-fallback.png" alt="Pratinjau diagram pie lokasi episentrum" />
+              <canvas id="locationChart" role="img" aria-label="Diagram pie perbandingan 336 episentrum di dalam dan 1500 di luar batas provinsi"></canvas>
+            </div>
+            <div class="location-legend" aria-label="Keterangan diagram pie">
+              <div class="legend-row"><span class="legend-swatch legend-inside"></span><span>Dalam batas provinsi</span><strong>336 <small>(18,3%)</small></strong></div>
+              <div class="legend-row"><span class="legend-swatch legend-outside"></span><span>Di luar batas provinsi</span><strong>1.500 <small>(81,7%)</small></strong></div>
+            </div>
+            <p class="small-caveat">“Di luar” mencakup episentrum di laut atau area lain di luar polygon administrasi, bukan berarti data hilang.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="insight-section section-wrap" aria-labelledby="insight-title">
+        <div class="insight-heading">
+          <div class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> 03 / CATATAN ANALISIS</div>
+          <h2 id="insight-title">Beberapa hal yang<br /><em>perlu diperhatikan.</em></h2>
+          <p>Ringkasan ini menggambarkan pola pada katalog kejadian yang dianalisis, bukan tingkat bahaya atau prediksi gempa.</p>
+        </div>
+        <div class="insight-list">
+          <article class="insight-item">
+            <span class="insight-number">01</span>
+            <div><h3>Aktivitas memuncak pada Februari</h3><p>Februari mencatat 184 kejadian, sedikit lebih tinggi dibanding Maret (179) dan Juli (178).</p></div>
+            <span class="insight-aside">184 <small>EVENT</small></span>
+          </article>
+          <article class="insight-item">
+            <span class="insight-number">02</span>
+            <div><h3>Mayoritas episentrum berada di luar polygon provinsi</h3><p>Sebanyak 1.500 titik berada di luar batas administrasi, selaras dengan cakupan analisis yang juga meliputi area laut dan sekitar Indonesia.</p></div>
+            <span class="insight-aside">81,7<small>%</small></span>
+          </article>
+          <article class="insight-item">
+            <span class="insight-number">03</span>
+            <div><h3>Papua tertinggi pada pencatatan tingkat provinsi</h3><p>Di antara titik yang jatuh di dalam polygon provinsi, Papua memiliki jumlah terbanyak, yaitu 73 kejadian.</p></div>
+            <span class="insight-aside">73 <small>EVENT</small></span>
+          </article>
+        </div>
+      </section>
+
+      <section class="method-section section-wrap" id="metode" aria-labelledby="method-title">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span> 04 / SUMBER & METODOLOGI</div>
+            <h2 id="method-title">Dari katalog ke visualisasi.</h2>
+          </div>
+          <p class="section-intro">Angka pada dashboard mengikuti proses pengolahan pada tugas geospasial sebelumnya.</p>
+        </div>
+
+        <div class="method-grid">
+          <article class="method-card method-source">
+            <span class="method-index">SUMBER UTAMA</span>
+            <h3>USGS Earthquake Catalog</h3>
+            <p>Data kejadian gempa diambil melalui FDSN Event Web Service dalam format GeoJSON, per bulan selama 2025.</p>
+            <a class="text-link" href="https://earthquake.usgs.gov/fdsnws/event/1/" target="_blank" rel="noopener noreferrer">Buka dokumentasi USGS <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="method-card">
+            <span class="method-index">BATAS ADMINISTRASI</span>
+            <h3>38 provinsi Indonesia</h3>
+            <p>Polygon provinsi berasal dari repositori Indonesia-Geojson-2026 yang digunakan pada notebook analisis.</p>
+            <a class="text-link" href="https://github.com/mashadinoor/Indonesia-Geojson-2026" target="_blank" rel="noopener noreferrer">Buka repositori GeoJSON <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="method-card method-specs">
+            <span class="method-index">PARAMETER PENGOLAHAN</span>
+            <div class="spec-list">
+              <div><span>Periode</span><strong>2025</strong></div>
+              <div><span>Batas magnitudo query</span><strong>≥ 2,5</strong></div>
+              <div><span>Rentang koordinat</span><strong>95°–141° BT</strong></div>
+              <div><span>Sistem koordinat analisis</span><strong>EPSG:6933</strong></div>
+              <div><span>Agregasi spasial</span><strong>Grid 100 km</strong></div>
+            </div>
+          </article>
+        </div>
+        <div class="method-footnote"><span class="footnote-icon">!</span><p><strong>Batas interpretasi.</strong> Dataset mencakup Indonesia dan sebagian wilayah sekitarnya berdasarkan bounding box lintang −11° hingga 6° dan bujur 95° hingga 141°. Hasil ini hanya merangkum kejadian yang tercatat oleh USGS pada cakupan dan periode tersebut; bukan penilaian risiko, estimasi seluruh gempa yang terjadi, ataupun prediksi masa depan. Kolom tipe pada notebook juga memuat satu catatan bertipe volcanic eruption; total dashboard mempertahankan seluruh catatan USGS yang lolos filter.</p></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <a class="brand footer-brand" href="#top">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M4 21h7l3-9 5 18 4-13 3 7h10" /><circle cx="20" cy="20" r="17" /></svg></span>
+        <span class="brand-copy"><strong>ATLAS</strong><small>SEISMIK INDONESIA</small></span>
+      </a>
+      <p>Eksplorasi katalog gempa Indonesia · 2025</p>
+      <a class="back-top" href="#top">KEMBALI KE ATAS ↑</a>
+    </footer>
+  </div>
+</body>
+</html>
